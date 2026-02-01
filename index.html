@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FORM</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      width: 360px;
+    }
+
+    h1 {
+      color: #e63946;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      background-color: #e63946;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .invite {
+      text-align: center;
+      display: none;
+    }
+
+    .yes, .no {
+      width: auto;
+      margin: 10px;
+    }
+
+    .no {
+      background-color: #adb5bd;
+    }
+
+    #response {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #e63946;
+    }
+  </style>
+</head>
+<body>
+
+<!-- FORM -->
+<div class="card" id="formCard">
+  <h1>Details</h1>
+
+  <form id="valentineForm" action="https://formspree.io/f/mqelkjgk" method="POST">
+
+    <label>Name</label>
+    <input type="text" name="Name" id="name" placeholder="Enter your name" required>
+
+    <label>Your Availability</label>
+    <input type="text" name="Availability" id="availability" placeholder="e.g. Feb 14 evening" required>
+
+    <label>Flower Preference</label>
+    <input type="text" name="Flowers" id="flowers" placeholder="Roses? Tulips?">
+
+    <label>Chocolate Preference</label>
+    <input type="text" name="Chocolate" id="chocolate" placeholder="Dark, Milk, Ferrero…">
+
+    <label>Favourite Cuisine</label>
+    <input type="text" name="Cuisine" id="cuisine" placeholder="Italian, Korean, Nepali…">
+
+    <!-- Formspree helpers -->
+    <input type="hidden" name="_subject" value="💖 Valentine Preferences Submitted 💖">
+    <input type="hidden" name="_template" value="table">
+
+    <button type="submit">Submit 💖</button>
+  </form>
+</div>
+
+<!-- INVITATION -->
+<div class="card invite" id="inviteCard">
+  <h1>💖 Be My Valentine 💖</h1>
+
+  <p id="inviteText"></p>
+
+  <button class="yes" onclick="sayYes()">Yes 💕</button>
+  <button class="no" onclick="sayNo()">No 🙃</button>
+
+  <div id="response"></div>
+</div>
+
+<script>
+  const form = document.getElementById("valentineForm");
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const formData = new FormData(form);
+
+    // Send data to Formspree (email to you)
+    fetch(form.action, {
+      method: "POST",
+      body: formData,
+      headers: { "Accept": "application/json" }
+    });
+
+    const name = document.getElementById("name").value;
+    const availability = document.getElementById("availability").value;
+    const flowers = document.getElementById("flowers").value;
+    const chocolate = document.getElementById("chocolate").value;
+    const cuisine = document.getElementById("cuisine").value;
+
+    document.getElementById("formCard").style.display = "none";
+    document.getElementById("inviteCard").style.display = "block";
+
+    document.getElementById("inviteText").innerHTML = `
+      Dear <b>${name}</b>,<br><br>
+      I’ve noted that you’re available on <b>${availability}</b> 🌹<br>
+      I will be waiting for you with <b>${flowers}</b>, <b>${chocolate}</b>, and we will go to a <b>${cuisine}</b> restaurant 🍫🍽️<br><br>
+      Now there’s just one thing left to ask…<br><br>
+      <b>Will you be my Valentine? 💞</b>
+    `;
+  });
+
+  function sayYes() {
+    document.getElementById("response").innerHTML =
+      "YAY!!! 💘 Date confirmed. I’m so excited! 😍";
+  }
+
+  function sayNo() {
+    document.getElementById("response").innerHTML =
+      "Nice try… you’re still my Valentine 😌❤️";
+  }
+</script>
+
+</body>
+</html>
